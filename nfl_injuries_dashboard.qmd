@@ -1,0 +1,152 @@
+---
+title: "NFL Injuries Dashboard"
+subtitle: "10 Years Trend"
+author: "Bright Azubuike"
+format: dashboard
+
+---
+
+
+
+```{python}
+import pandas as pd
+import plotly.express as px
+```
+
+```{python}
+nfl=pd.read_csv("data/nfl-injuries.csv")
+```
+
+```{python}
+nfl=nfl.rename(columns={"data" : "status"})
+```
+
+
+
+```{python}
+
+nfl = nfl.sort_values(by=["year", "status"])
+```
+
+```{python}
+
+nfl=nfl.rename(columns={"row_number" : "count"})
+```
+
+
+
+```{python}
+
+nfl_summary = nfl.groupby(["year", "status"]).size().reset_index(name="count")
+```
+
+
+
+```{python}
+
+avg_by_status= nfl_summary.groupby("status")["count"].mean()
+```
+
+
+
+```{python}
+
+avg_out =nfl_summary[nfl_summary["status"]=="Out"]["count"].mean()
+```
+
+```{python}
+
+avg_questionable= nfl_summary[nfl_summary["status"]=="Questionable"]["count"].mean()
+
+```
+
+# Dashboard
+
+## {height="30%"}
+
+### column
+:::{.valuebox icon="exclamation-triangle" color="#3aa394" title="Average Injured"}
+1290
+:::
+
+### 
+:::{.valuebox icon="x-square" color="#3b82a0" title="Average Out"}
+545
+:::
+
+
+###
+:::{.valuebox icon="question-square" color="#a8742a" title="Average Questionable"}
+744
+:::
+
+
+## {height="70%"}
+
+### {width="60%"}
+```{python}
+px.line(nfl_summary, x="year", y="count", title="Number of Players by Status Over The Years", color="status").update_layout(showlegend=False)
+```
+
+### {width="40%"}
+
+```{python}
+px.bar(nfl_summary, x="year", y="count", title="Total Injuries per Year", color="status").update_layout(showlegend=False)
+```
+
+### column
+
+
+
+
+
+
+# Data
+
+## 📊 Dataset Description
+
+This dataset contains NFL player injury reports over a 10-year period.  
+Each row represents a record of a player’s injury status in a given year.  
+The dataset includes columns such as year, injury status, and count of players.
+
+## Data Summary
+
+```{python}
+nfl_summary
+```
+
+# Insights
+
+## General Observation
+
+From the data, most of the player statuses fall into two categories: **Out** and **Questionable**. These two categories make up the majority of the dataset. This gives the analysis of injury trend for 10 years
+
+---
+
+## Trend Over the Years
+
+```{python}
+px.line(nfl_summary, x="year", y="count", title="Number of Players by Status Over The Years", color="status").update_layout(showlegend=False)
+```
+Looking at the line chart, the number of players in both categories changes from year to year. However, there is no clear upward or downward trend over the 10-year period. The values fluctuate but remain within a similar range.
+
+---
+
+## Comparison of Statuses
+
+```{python}
+px.bar(nfl_summary, x="year", y="count", title="Total Injuries per Year", color="status").update_layout(showlegend=False)
+
+```
+It can be seen that the number of **Questionable** players is generally higher than the number of **Out** players. This suggests that more players are uncertain to play rather than completely ruled out.
+
+
+## What This Means
+
+This shows that most injuries are not always severe enough to keep players out completely. Instead, many players are listed as Questionable, meaning they might still be able to play depending on their condition.
+
+---
+
+## Final Insight
+
+Overall, the data suggests that player availability is more uncertain than definite, with Questionable status being more common than Out across the years.

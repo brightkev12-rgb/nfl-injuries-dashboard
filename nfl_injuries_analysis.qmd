@@ -1,0 +1,66 @@
+---
+title: "NFL Injuries - 10 Years Trend Dashboard"
+author: "Bright Azubuike"
+format: dashboard
+---
+
+```{python}
+import pandas as pd
+import plotly.express as px
+```
+
+```{python}
+nfl=pd.read_csv("data/nfl-injuries.csv")
+nfl
+```
+
+```{python}
+nfl.info
+```
+
+```{python}
+nfl=nfl.drop(columns=["Unnamed: 0"])
+nfl
+```
+
+```{python}
+nfl=nfl.rename(columns={"data" : "status"})
+nfl
+```
+
+```{python}
+nfl = nfl.sort_values(by=["year", "status"])
+nfl
+```
+```{python}
+nfl=nfl.rename(columns={"row_number" : "count"})
+nfl
+```
+
+```{python}
+nfl_summary = nfl.groupby(["year", "status"]).size().reset_index(name="count")
+nfl
+```
+
+```{python}
+avg_by_status= nfl_summary.groupby("status")["count"].mean().reset_index()
+avg_by_status
+```
+
+```{python}
+avg_out =nfl_summary[nfl_summary["status"]=="Out"]["count"].mean()
+avg_out
+```
+```{python}
+avg_questionable= nfl_summary[nfl_summary["status"]=="Questionable"]["count"].mean()
+avg_questionable
+```
+
+# page 1
+
+
+
+
+# page 2
+
+
