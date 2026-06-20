@@ -1,0 +1,278 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"NFL Injuries Dashboard\"\n",
+        "subtitle: \"10 Years Trend\"\n",
+        "author: \"Bright Azubuike\"\n",
+        "format: dashboard\n",
+        "\n",
+        "---\n"
+      ],
+      "id": "72ada611"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import pandas as pd\n",
+        "import plotly.express as px"
+      ],
+      "id": "accf2323",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "nfl=pd.read_csv(\"data/nfl-injuries.csv\")"
+      ],
+      "id": "8e7b0d18",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "nfl=nfl.rename(columns={\"data\" : \"status\"})"
+      ],
+      "id": "5aa8d184",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "nfl = nfl.sort_values(by=[\"year\", \"status\"])"
+      ],
+      "id": "0f92e423",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "nfl=nfl.rename(columns={\"row_number\" : \"count\"})"
+      ],
+      "id": "41fe71f4",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "nfl_summary = nfl.groupby([\"year\", \"status\"]).size().reset_index(name=\"count\")"
+      ],
+      "id": "52aedcc3",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "avg_by_status= nfl_summary.groupby(\"status\")[\"count\"].mean()"
+      ],
+      "id": "b6e7135b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "avg_out =nfl_summary[nfl_summary[\"status\"]==\"Out\"][\"count\"].mean()"
+      ],
+      "id": "17ec7fc3",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "avg_questionable= nfl_summary[nfl_summary[\"status\"]==\"Questionable\"][\"count\"].mean()"
+      ],
+      "id": "7f05b536",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Dashboard\n",
+        "\n",
+        "## {height=\"30%\"}\n",
+        "\n",
+        "### column\n",
+        ":::{.valuebox icon=\"exclamation-triangle\" color=\"#3aa394\" title=\"Average Injured\"}\n",
+        "1290\n",
+        ":::\n",
+        "\n",
+        "### \n",
+        ":::{.valuebox icon=\"x-square\" color=\"#3b82a0\" title=\"Average Out\"}\n",
+        "545\n",
+        ":::\n",
+        "\n",
+        "\n",
+        "###\n",
+        ":::{.valuebox icon=\"question-square\" color=\"#a8742a\" title=\"Average Questionable\"}\n",
+        "744\n",
+        ":::\n",
+        "\n",
+        "\n",
+        "## {height=\"70%\"}\n",
+        "\n",
+        "### {width=\"60%\"}"
+      ],
+      "id": "a0ada06f"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "px.line(nfl_summary, x=\"year\", y=\"count\", title=\"Number of Players by Status Over The Years\", color=\"status\").update_layout(showlegend=False)"
+      ],
+      "id": "54fe2479",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "### {width=\"40%\"}"
+      ],
+      "id": "e395f444"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "px.bar(nfl_summary, x=\"year\", y=\"count\", title=\"Total Injuries per Year\", color=\"status\").update_layout(showlegend=False)"
+      ],
+      "id": "db66a637",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "### column\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "# Data\n",
+        "\n",
+        "## 📊 Dataset Description\n",
+        "\n",
+        "This dataset contains NFL player injury reports over a 10-year period.  \n",
+        "Each row represents a record of a player’s injury status in a given year.  \n",
+        "The dataset includes columns such as year, injury status, and count of players.\n",
+        "\n",
+        "## Data Summary"
+      ],
+      "id": "f7355691"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "nfl_summary"
+      ],
+      "id": "be15abd1",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Insights\n",
+        "\n",
+        "## General Observation\n",
+        "\n",
+        "From the data, most of the player statuses fall into two categories: **Out** and **Questionable**. These two categories make up the majority of the dataset. This gives the analysis of injury trend for 10 years\n",
+        "\n",
+        "---\n",
+        "\n",
+        "## Trend Over the Years"
+      ],
+      "id": "fc115664"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "px.line(nfl_summary, x=\"year\", y=\"count\", title=\"Number of Players by Status Over The Years\", color=\"status\").update_layout(showlegend=False)"
+      ],
+      "id": "8b538ff6",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Looking at the line chart, the number of players in both categories changes from year to year. However, there is no clear upward or downward trend over the 10-year period. The values fluctuate but remain within a similar range.\n",
+        "\n",
+        "---\n",
+        "\n",
+        "## Comparison of Statuses"
+      ],
+      "id": "6b517cb3"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "px.bar(nfl_summary, x=\"year\", y=\"count\", title=\"Total Injuries per Year\", color=\"status\").update_layout(showlegend=False)"
+      ],
+      "id": "b4e1072b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "It can be seen that the number of **Questionable** players is generally higher than the number of **Out** players. This suggests that more players are uncertain to play rather than completely ruled out.\n",
+        "\n",
+        "\n",
+        "## What This Means\n",
+        "\n",
+        "This shows that most injuries are not always severe enough to keep players out completely. Instead, many players are listed as Questionable, meaning they might still be able to play depending on their condition.\n",
+        "\n",
+        "---\n",
+        "\n",
+        "## Final Insight\n",
+        "\n",
+        "Overall, the data suggests that player availability is more uncertain than definite, with Questionable status being more common than Out across the years."
+      ],
+      "id": "e20deb49"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "C:\\Users\\PH\\AppData\\Local\\Programs\\Python\\Python312\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
